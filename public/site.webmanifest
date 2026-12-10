@@ -1,0 +1,12 @@
+{
+  "name": "Crevello — The Crevello Advantage",
+  "short_name": "Crevello",
+  "description": "Discover how Crevello partners with business owners to build momentum through advisory, digital solutions, and marketing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141516",
+  "theme_color": "#141516",
+  "icons": [
+    { "src": "media/brand/favicon.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}

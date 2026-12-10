@@ -1,0 +1,303 @@
+/* =========================================================
+   CREVELLO — 17 · SELECTED WORK (horizontal gallery)
+   ========================================================= */
+
+.work {
+  padding: 0;
+}
+.work__pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.work__track {
+  display: flex;
+  align-items: center;
+  gap: 5vw;
+  width: max-content;
+  padding-inline: var(--gutter);
+}
+.work__intro {
+  flex: 0 0 auto;
+  width: 24vw;
+}
+.work__intro > .label:first-child {
+  color: var(--color-gold);
+}
+.work__title {
+  margin-block: 1.25rem 2.5rem;
+  font-size: clamp(2.5rem, 5.4vw, 5.6rem);
+}
+.work__title .editorial {
+  font-size: 1.1em;
+  color: var(--color-gold);
+}
+.work__intro-list {
+  display: grid;
+  gap: 0.7rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(247, 247, 247, 0.2);
+}
+.work__intro-list li {
+  display: flex;
+  gap: 1rem;
+  font-size: var(--fs-small);
+}
+.work__intro-list .label {
+  color: rgba(247, 247, 247, 0.6);
+}
+.work__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
+}
+.work__panel {
+  flex: 0 0 auto;
+}
+.work__panel-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  margin-bottom: clamp(1rem, 2vh, 1.75rem);
+}
+.work__panel-head > .label:first-child {
+  color: var(--color-gold);
+}
+.work__panel-title {
+  font-size: clamp(1.6rem, 2.8vw, 2.8rem);
+}
+.work__panel-meta {
+  opacity: 0.65;
+}
+.work__panel-arrow {
+  align-self: center;
+}
+.work__media {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-dark);
+}
+.work__media img,
+.work__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.9s var(--ease-out);
+}
+.work__media:hover img,
+.work__media:hover video,
+.work__media:focus-visible img,
+.work__media:focus-visible video {
+  scale: 1.05;
+}
+.work__progress {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(1.25rem, 3vh, 2.5rem);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.work__progress-bar {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: rgba(247, 247, 247, 0.22);
+}
+.work__progress-bar span {
+  position: absolute;
+  inset: 0;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Desktop, motion allowed: pinned horizontal sequence */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .work__pin {
+    height: 100vh;
+  }
+  .work__panel-body {
+    display: grid;
+    gap: 1.6vh 1.2vw;
+  }
+
+  /* 01 — Commercial Projects and Ad Campaigns */
+  .work__panel--commercial .work__panel-body {
+    grid-template-columns: repeat(3, 10.4vw) repeat(5, 12.5vw);
+    grid-template-rows: 36vh 24vh;
+  }
+  .work__media--film {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+  .work__media--still {
+    grid-row: 2;
+    width: min(10.4vw, 17vh);
+    justify-self: center;
+  }
+  .work__media--reel {
+    grid-row: 1 / span 2;
+    align-self: start;
+    justify-self: center;
+    width: min(12.5vw, 21vh);
+    aspect-ratio: 9 / 16;
+  }
+  .work__media--reel:nth-child(even) {
+    margin-top: 5vh;
+  }
+
+  /* 02 — Campaign Strategy */
+  .work__panel--strategy .work__panel-body {
+    grid-template-columns: 32vw 21vw;
+    column-gap: 5vw;
+    align-items: center;
+  }
+  .work__media--doc {
+    width: min(32vw, 44vh);
+    aspect-ratio: 4 / 5;
+  }
+  .work__media--phone {
+    width: min(21vw, 29vh);
+    aspect-ratio: 9 / 16;
+    margin-top: 9vh;
+  }
+
+  /* 03 — Infographics */
+  .work__panel--infographics .work__panel-body {
+    grid-template-columns: repeat(5, min(14vw, 23vh));
+    gap: 2.2vh 1.2vw;
+  }
+  .work__media--info {
+    aspect-ratio: 4 / 5;
+  }
+  .work__media--info:nth-child(n + 6) {
+    transform: translateX(4vw);
+  }
+
+  /* 04 — Photography */
+  .work__panel--photography .work__panel-body {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 40vh 28vh;
+    width: 80vw;
+  }
+  .work__media--p1 {
+    grid-column: 1 / 7;
+    grid-row: 1;
+  }
+  .work__media--p4 {
+    grid-column: 7 / 9;
+    grid-row: 1;
+  }
+  .work__media--p2 {
+    grid-column: 9 / 13;
+    grid-row: 1;
+  }
+  .work__media--p5 {
+    grid-column: 1 / 5;
+    grid-row: 2;
+  }
+  .work__media--p6 {
+    grid-column: 5 / 9;
+    grid-row: 2;
+  }
+  .work__media--p3 {
+    grid-column: 9 / 13;
+    grid-row: 2;
+  }
+}
+
+/* Mobile, and any device with reduced motion: vertical editorial portfolio */
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .work {
+    padding: clamp(5rem, 12vw, 8rem) var(--gutter);
+  }
+  .work__pin {
+    display: block;
+    min-height: 0;
+    overflow: visible;
+  }
+  .work__track {
+    display: block;
+    width: auto;
+    padding-inline: 0;
+    transform: none !important;
+  }
+  .work__intro {
+    width: auto;
+    margin-bottom: 4rem;
+  }
+  .work__panel {
+    margin-bottom: 4.5rem;
+  }
+  .work__panel-head {
+    grid-template-columns: auto 1fr;
+    row-gap: 0.85rem;
+  }
+  .work__hint {
+    display: none;
+  }
+  .work__panel-title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .work__panel-meta {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .work__panel-arrow {
+    display: none;
+  }
+  .work__panel-body {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .work__media {
+    flex: 0 0 auto;
+    width: 72vw;
+    aspect-ratio: 4 / 5;
+    scroll-snap-align: start;
+  }
+  .work__media--film,
+  .work__media--p1 {
+    width: 84vw;
+    aspect-ratio: 16 / 9;
+  }
+  .work__media--reel,
+  .work__media--phone {
+    width: 58vw;
+    aspect-ratio: 9 / 16;
+  }
+  .work__media--p4 {
+    width: 62vw;
+    aspect-ratio: 3 / 4;
+  }
+  .work__media--p2,
+  .work__media--p3,
+  .work__media--p5,
+  .work__media--p6 {
+    width: 78vw;
+    aspect-ratio: 3 / 2;
+  }
+  .work__progress {
+    display: none;
+  }
+}

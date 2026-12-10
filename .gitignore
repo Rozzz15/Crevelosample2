@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.preview/
+crevello.png
+.env
+.env.*
+!.env.example
+*.log
